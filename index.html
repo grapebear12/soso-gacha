@@ -4,238 +4,183 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SOS GACHA</title>
-<meta name="claude:search" content="SOS GACHA는 가운데 SOS 로고와 빨간 가챠 기계 하나만 있는 가챠 웹사이트예요. 손잡이를 돌리면 캡슐이 나와 스위트 필터캔디, 포우필터, PooBird+, 바보야 파티 중 하나의 제품 사진이 크게 보여요. 추천 받기 버튼을 누르고 질문 두 개에 답하면 맞는 가챠를 추천받아 바로 돌릴 수 있어요.">
+<meta name="claude:search" content="SOS 비상 가챠는 사회생활의 곤란한 순간을 지켜 주는 호신용 캡슐 토이를 뽑는 웹사이트예요. 진짜 같은 빨간 가챠 기계 다섯 대의 유리창 안에 스위트 필터캔디, 포우필터, PooBird+, 바보야 파티 대지가 들어 있고, 다이얼을 누르면 캡슐이 나와 제품 사진이 크게 보여요. 추천 키오스크에서 질문에 답하면 맞는 머신을 추천받을 수 있어요.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Luckiest+Guy&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&family=Mochiy+Pop+One&family=Inter:wght@600;800;900&family=Luckiest+Guy&display=swap">
 <style>
-/* VOICE: 유쾌하고 단단한 생존 아이템 가게
-   IDEA: 굵은 선의 일러스트 가챠 기계 하나가 주인공
-   PICTURE: 빨간 가챠 기계 + 노란 햇살 + 캡슐, 진짜 대지와 제품 사진
-   COLOUR and TYPE: 크림 모눈 종이, 레드·블루·옐로, 검정 굵은 선 / Black Han Sans, Noto Sans KR
-   LAYOUT: 헤더 탭(홈 · 종류별 가챠 · 추천 받기)으로 화면 전환 */
-:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--red:#e9342f;--blue:#075fc9;--yellow:#f4d329;--green:#47a86b;--cream:#f7f0dd;--ink:#151515;--paper:#fffdf6}
+/* VOICE: 사회생활 호신용품 가게, 짧고 단호하게
+   IDEA: 진짜 같은 빨간 가챠 기계 안에 대지가 걸린 무인 비상 가챠
+   PICTURE: 3D 렌더 가챠 기계 사진 + 대지 + 큰 제품 사진
+   COLOUR and TYPE: 깨끗한 흰 벽, 시그널 레드, 경고 노랑 포인트 / Black Han Sans, Gowun Dodum, Inter
+   LAYOUT: 기계 다섯 대가 한 줄, 아래 오늘 뽑은 캡슐 */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--wall:#F3F1EE;--ink:#1E1E22;--soft:#6B6862;--red:#E1251B;--red2:#A8140D;--line:#E2DED7;--card:#fff;--y:#FFD34D}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-h1,h2,h3,p{margin:0}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-button:focus-visible,a:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+body{margin:0;background:var(--wall);color:var(--ink);font:16px/1.55 'Gowun Dodum',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Black Han Sans',sans-serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.kana{font-family:'Mochiy Pop One',sans-serif;font-size:13px;letter-spacing:.06em;color:var(--red)}
+.wrap{max-width:1440px;margin:0 auto;padding:0 max(4vw,16px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.section{width:min(1180px,calc(100% - 48px));margin:0 auto}
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--red);color:#fff}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:repeating-linear-gradient(-45deg,var(--y) 0 12px,var(--ink) 12px 24px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.sos{background:#fff;color:var(--red);border:3px solid var(--ink);border-radius:8px;padding:3px 10px 2px;font:900 26px/1 Inter,sans-serif;letter-spacing:.06em;box-shadow:3px 3px 0 var(--ink)}
+.logo small{font-size:13px;opacity:.95}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a,.nav button{color:#fff;text-decoration:none;font-size:17px;padding:8px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center;background:none;border:0}
+.nav a:hover,.nav button:hover{background:rgba(255,255,255,.15)}
+.box{font:600 15px Inter,'Gowun Dodum';background:#fff;color:var(--red);border-radius:999px;padding:8px 16px;white-space:nowrap}
+/* shop */
+.shop{background:radial-gradient(120% 70% at 50% 0%,#fff 0%,var(--wall) 70%);padding:clamp(36px,4vw,56px) 0 0;position:relative}
+.sign{display:flex;align-items:end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:clamp(20px,3vw,36px)}
+.sign h1{font-size:clamp(38px,5vw,62px)}
+.sign h1 em{font-style:normal;color:var(--red)}
+.sign p{margin:8px 0 0;color:var(--soft);max-width:540px}
+.signR{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap}
+.recBtn{background:var(--y);color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:10px 18px;text-align:left;font-size:14px;line-height:1.35;box-shadow:0 4px 0 var(--ink)}
+.recBtn .kana{display:block;font-size:11px}.recBtn b{display:block;font:22px 'Black Han Sans'}
+.recBtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.plate{background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;font-size:14px;line-height:1.4}
+.plate b{font:800 22px Inter;color:var(--y);display:block}
+.row{display:flex;gap:clamp(8px,1.4vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 0;justify-content:safe center}
+.floor{height:56px;background:linear-gradient(180deg,#DCD7D0,#EAE6E0);margin-top:-30px;position:relative;z-index:0}
+.mc{flex:0 0 max(180px,calc((100% - 4*clamp(8px,1.4vw,20px))/5));scroll-snap-align:center;position:relative;z-index:1;text-align:center}
+.tag{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:4px 12px 3px;margin-bottom:10px;font-size:14px;box-shadow:2px 2px 0 var(--ink)}
+.tag b{font:900 12px Inter;color:var(--red)}
+.tag span{font:16px 'Black Han Sans'}
+.mc.rand .tag{background:var(--ink);color:#fff}.mc.rand .tag b{color:var(--y)}
+.body{position:relative;filter:drop-shadow(0 22px 18px rgba(0,0,0,.18))}
+.body>img{width:100%;height:auto;display:block;pointer-events:none;user-select:none}
+.win{position:absolute;left:15%;top:10.5%;width:70%;height:38.6%;display:grid;place-items:center;overflow:hidden;border-radius:2px;background:#C7C6CA;cursor:zoom-in;border:0;padding:0}
+.win img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.win::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.38) 0%,rgba(255,255,255,.08) 28%,transparent 29%,transparent 70%,rgba(255,255,255,.14) 71%,transparent 80%);pointer-events:none}
+.win .grid4{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px;width:100%;height:100%;background:var(--ink);align-content:center}
+.grid4 img{aspect-ratio:1;border-radius:10px;object-fit:cover;background:#fff}
+.grid4 p{grid-column:1/-1;margin:0 0 2px;color:#fff;font:15px 'Black Han Sans'}
+.grid4 p em{font-style:normal;color:var(--y)}
+.dial{position:absolute;left:29%;top:53.5%;width:42%;aspect-ratio:1;border-radius:50%;border:0;background:transparent;transition:transform .9s cubic-bezier(.25,1.3,.5,1)}
+.dial::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px dashed rgba(225,37,27,0);transition:border-color .2s}
+.dial:hover::before,.dial:focus-visible::before{border-color:rgba(225,37,27,.7)}
+.dial .hint{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;opacity:0;transition:opacity .2s;pointer-events:none}
+.mc:hover .hint,.dial:focus-visible .hint{opacity:1}
+.mc.shake .body{animation:shake .4s 2}
+@keyframes shake{25%{transform:translate(-2px,1px) rotate(-.7deg)}75%{transform:translate(2px,-1px) rotate(.7deg)}}
+.out{position:absolute;left:50%;top:83%;width:20%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
+.out .capsule{width:100%;height:100%;animation:drop .6s cubic-bezier(.4,1.6,.6,1) both}
+@keyframes drop{from{transform:translateY(-60px);opacity:0}}
+.mc.hl .body{filter:drop-shadow(0 0 16px var(--y)) drop-shadow(0 22px 18px rgba(0,0,0,.18))}
+.mc.hl .tag{background:var(--y)}
+.hintline{text-align:center;color:var(--soft);font-size:14px;margin:14px 0 0;padding-bottom:22px}
+.capsule{border-radius:50%;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.95) 0 9%,transparent 22%),linear-gradient(180deg,rgba(255,255,255,.82) 0 49%,rgba(0,0,0,.12) 49% 51%,var(--c) 51%);box-shadow:inset 0 -10px 18px rgba(0,0,0,.18),inset 0 6px 10px rgba(255,255,255,.7),0 8px 14px rgba(0,0,0,.22);border:1px solid rgba(0,0,0,.06)}
+/* tray */
+.tray{padding:clamp(28px,4vw,48px) 0}
+.tray h2{font-size:clamp(26px,3vw,34px)}
+.thead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.thead span{color:var(--soft);font-size:14px}
+.caps{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 10px}
+.caps .empty{color:var(--soft);margin:0}
+.cp{flex:none;width:150px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px;text-align:left;font-size:13px;color:var(--soft)}
+.cp img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block;margin-bottom:6px;background:#fff}
+.cp b{display:block;color:var(--ink);font:15px 'Black Han Sans'}
+.cp:hover{border-color:var(--red)}
+.foot{background:var(--ink);color:#fff;padding:28px 0}
+.foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end}
+.foot p{margin:6px 0 0;font-size:15px;color:#C9C6C0}
+.foot .sos{border-color:var(--y);box-shadow:3px 3px 0 var(--y)}
+/* dialogs */
+.dlg{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(20,18,16,.62);backdrop-filter:blur(5px)}
+.dlg[hidden]{display:none}
+.res{width:min(460px,100%);background:var(--card);border-radius:24px;padding:24px;text-align:center;position:relative;max-height:94vh;overflow:auto;border-top:10px solid var(--red)}
+.big{display:block;margin:14px auto;border:0;background:none;padding:0;width:200px;height:200px;position:relative}
+.big[hidden]{display:none}
+.big .capsule{position:absolute;inset:0;animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
+.big.open .capsule{animation:pop2 .45s forwards}
+@keyframes pop2{to{transform:scale(1.35);opacity:0}}
+.tap{color:var(--red);font-size:18px;margin:0}
+.card[hidden]{display:none}
+.card .art{width:100%;aspect-ratio:1;max-width:340px;margin:0 auto 12px;border-radius:18px;overflow:hidden;border:3px solid var(--c);background:#fff;animation:pop .5s both}
+.card .art img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes pop{from{transform:scale(.5);opacity:0}}
+.card h3{font-size:28px}
+.card .v{margin:2px 0 0;font:700 16px 'Gowun Dodum';color:var(--red)}
+.card .m{font-size:14px;color:var(--soft);margin:4px 0 10px}
+.card .d{font-size:16px;margin:0 0 12px}
+.label{border:2px solid var(--ink);border-radius:12px;padding:10px 14px;text-align:left;font-size:14px;margin:0}
+.label div{display:grid;grid-template-columns:4.5em 1fr;gap:8px;padding:3px 0}
+.label dt{color:var(--red);font-weight:700}.label dd{margin:0}
+.acts{display:flex;gap:10px;margin-top:16px}
+.acts button{flex:1;min-height:50px;border-radius:999px;font:18px 'Black Han Sans';border:2px solid var(--ink);background:#fff}
+.acts .again{background:var(--red);border-color:var(--red);color:#fff}
+.rk{display:inline-block;font:800 12px Inter,'Gowun Dodum';padding:4px 10px;border-radius:6px;background:var(--wall);margin-bottom:8px}
+.rk.R{background:var(--ink);color:#fff}.rk.S{background:var(--y)}
+.new{position:absolute;top:20px;right:20px;background:var(--y);font:800 13px Inter;padding:4px 10px;border-radius:6px;transform:rotate(8deg);z-index:2}
+.bdlg .res{width:min(640px,100%);border-top-color:var(--ink)}
+.bdlg img{width:100%;height:auto;border-radius:12px;display:block;margin:12px 0;border:1px solid var(--line)}
+.bdlg .acts{flex-wrap:wrap}.bdlg #bnx{flex-basis:100%;background:var(--wall);border-color:var(--line)}
+.rdlg .res{border-top-color:var(--y);text-align:left}
+.rdlg h3{font-size:28px;margin:4px 0 14px}.rdlg h3 em{font-style:normal;color:var(--red)}
+.qn{margin:0;font:800 13px Inter,'Gowun Dodum';color:var(--soft)}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;min-height:52px;border:2px solid var(--line);background:var(--wall);border-radius:14px;padding:10px 16px;font-size:17px}
+.opts button:hover{border-color:var(--red);background:#fff}
+.back{margin-top:10px;background:none;border:0;color:var(--soft);min-height:40px}
+.why{margin:-6px 0 12px;color:var(--soft)}
+.pick{background:var(--wall);border-radius:16px;padding:12px;text-align:center}
+.pick img{width:100%;max-width:260px;aspect-ratio:1;object-fit:cover;border-radius:14px;border:3px solid var(--c);background:#fff;display:block;margin:0 auto 8px}
+.pick small{display:block;color:var(--soft);font-size:13px}.pick b{display:block;font:24px 'Black Han Sans'}.pick span{color:var(--red);font-size:15px}
+.xbtn{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:var(--wall);font-size:20px}
 
-/* cute comic logo */
-.lg{display:inline-flex;align-items:flex-end;font-family:"Luckiest Guy",sans-serif;font-weight:400;line-height:1;color:#fff;letter-spacing:0;--o:3px;--sh:4px;
+body{background:#fff}
+.shop{background:#fff;min-height:100vh;padding:clamp(28px,4vw,48px) 0 48px}
+.top-logo{text-align:center;margin:0 0 clamp(18px,3vw,34px);font-size:clamp(64px,8vw,100px);line-height:1}
+.lg{display:inline-flex;align-items:flex-end;font-family:"Luckiest Guy",sans-serif;font-weight:400;line-height:1;color:var(--red);--o:5px;--sh:6px;
  text-shadow:var(--o) 0 0 var(--ink),calc(var(--o)*-1) 0 0 var(--ink),0 var(--o) 0 var(--ink),0 calc(var(--o)*-1) 0 var(--ink),var(--o) var(--o) 0 var(--ink),calc(var(--o)*-1) var(--o) 0 var(--ink),var(--o) calc(var(--o)*-1) 0 var(--ink),calc(var(--o)*-1) calc(var(--o)*-1) 0 var(--ink),calc(var(--o) + var(--sh)) calc(var(--o) + var(--sh)) 0 var(--ink)}
 .lg b{display:inline-block;font-weight:400}
 .lg b:nth-child(1){transform:rotate(-9deg) translateY(2px)}
-.lg b:nth-child(2){transform:rotate(5deg) translateY(-5%);margin-left:-.02em}
-.lg b:nth-child(3){transform:rotate(-5deg) translateY(1px);margin-left:-.02em}
+.lg b:nth-child(2){transform:rotate(5deg) translateY(-5%)}
+.lg b:nth-child(3){transform:rotate(-5deg) translateY(1px)}
 .lg b:nth-child(4){transform:rotate(12deg) translateY(-8%);margin-left:.02em}
-.lg small{font-size:.32em;transform:rotate(-6deg) translate(-.2em,.1em);margin-left:.1em;--o:2px;--sh:2px;
- text-shadow:var(--o) 0 0 var(--ink),calc(var(--o)*-1) 0 0 var(--ink),0 var(--o) 0 var(--ink),0 calc(var(--o)*-1) 0 var(--ink),var(--o) var(--o) 0 var(--ink),calc(var(--o)*-1) var(--o) 0 var(--ink),var(--o) calc(var(--o)*-1) 0 var(--ink),calc(var(--o)*-1) calc(var(--o)*-1) 0 var(--ink),calc(var(--o) + var(--sh)) calc(var(--o) + var(--sh)) 0 var(--ink)}
-.lg.red{color:var(--red)}
-/* header */
-.site-header{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:3px solid var(--ink)}
-.header-inner{height:84px;max-width:1340px;margin:auto;padding:0 32px;display:flex;align-items:stretch;justify-content:space-between}
-.brand{position:relative;display:flex;align-items:center;text-align:left;padding-right:10px}
-.brand-sos{font:400 40px/.8 "Black Han Sans";color:var(--red);letter-spacing:-3px;transform:skew(-5deg)}
-.brand-gacha{margin-top:4px;font:900 14px/1 "Noto Sans KR";letter-spacing:-.5px}
-.brand small{position:absolute;left:59px;top:49px;font-size:8px;font-weight:800;letter-spacing:-.4px;white-space:nowrap}
-nav{display:flex}
-nav button{min-width:142px;padding:0 22px;border-left:1px solid #d0cabd;font-size:15px;font-weight:800;position:relative}
-nav button:last-child{border-right:1px solid #d0cabd}
-nav button small{display:block;margin-top:2px;color:#777;font-size:8px;letter-spacing:1px}
-nav button::after{content:"";position:absolute;height:5px;left:20px;right:20px;bottom:-3px;background:transparent}
-nav button[aria-current=page]::after,nav button:hover::after{background:var(--red)}
-.header-actions{display:flex;align-items:center}
-.today-label{transform:rotate(3deg);border:2px solid var(--blue);color:var(--blue);padding:5px 10px;text-align:center;font:700 8px/1.1 "Noto Sans KR"}
-.today-label b{font-size:12px}
-.menu-button{display:none;width:42px;height:42px;margin-left:12px;border:2px solid;padding:10px}
-.menu-button i{display:block;height:2px;background:var(--ink);margin:4px 0}
-/* hero + paper */
-.paper{overflow:hidden;background-color:var(--cream);background-image:linear-gradient(#ded5c2 1px,transparent 1px),linear-gradient(90deg,#ded5c2 1px,transparent 1px);background-size:32px 32px}
-.hero-grid{min-height:655px;width:min(1180px,calc(100% - 48px));margin:0 auto;display:grid;grid-template-columns:48% 52%;align-items:center;position:relative}
-.hero-copy{z-index:2;padding:65px 0 75px}
-.hero-label{width:315px;display:flex;align-items:stretch;border:2px solid var(--ink);font-weight:900;font-size:11px;letter-spacing:1.5px}
-.hero-label span{padding:6px 10px;flex:1}
-.hero-label b{padding:6px 8px;color:#fff;background:var(--blue);border-left:2px solid var(--ink)}
-.eyebrow{margin:33px 0 10px;color:var(--blue);font-size:14px;font-weight:900;letter-spacing:-.3px}
-.hero h1{font:400 clamp(64px,7vw,100px)/.95 "Black Han Sans";letter-spacing:-5px}
-.hero-lg{font-size:1.25em;--o:5px;--sh:7px;margin-top:.12em}
-.hero h1 em{color:var(--red);font-style:normal;-webkit-text-stroke:2px var(--ink);text-shadow:5px 5px 0 var(--yellow)}
-.hero-description{margin:26px 0 30px;font-size:20px;font-weight:700;line-height:1.55;letter-spacing:-1px}
-.hero-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
-.primary-button,.dark-button{display:inline-flex;align-items:center;justify-content:center;gap:30px;min-height:58px;padding:0 25px;color:#fff;background:var(--red);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);font-size:15px;font-weight:900;transition:.18s ease}
-.primary-button:hover,.dark-button:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
-.dark-button{background:var(--ink);box-shadow:4px 4px 0 var(--red)}
-.hero-actions>span{font-size:9px;line-height:1.2;letter-spacing:1px}
-.hero-actions>span strong{font-size:16px}
-/* machine */
-.machine-wrap{--mc:var(--red);--md:#c62524;height:590px;position:relative;display:flex;align-items:center;justify-content:center}
-.machine-rays{position:absolute;width:550px;height:550px;border-radius:50%;background:repeating-conic-gradient(var(--yellow) 0 8deg,transparent 8deg 17deg);opacity:.75}
-.machine{width:300px;height:500px;z-index:2;border:4px solid var(--ink);border-radius:32px 32px 13px 13px;background:var(--mc);box-shadow:12px 12px 0 rgba(21,21,21,.18);position:relative}
-.machine::after{content:"";position:absolute;left:-18px;right:-18px;bottom:-18px;height:24px;border:4px solid var(--ink);background:var(--md);border-radius:5px;z-index:-1}
-.machine-sign{width:225px;height:86px;margin:-22px auto 8px;transform:rotate(-2deg);background:var(--yellow);border:4px solid var(--ink);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:5px 5px 0 var(--blue)}
-.machine-sign b{font:400 38px/.75 "Black Han Sans";color:var(--red);letter-spacing:-2px;-webkit-text-stroke:1px var(--ink)}
-.machine-sign>span:not(.lg){font-size:12px;font-weight:900;letter-spacing:6px}
-.machine-sign small{font-size:11px;font-weight:900;letter-spacing:0;margin-top:5px}
-.machine-window{position:relative;width:238px;height:245px;margin:auto;overflow:hidden;border:4px solid var(--ink);border-radius:48% 48% 18px 18px;background:#fff7d6;box-shadow:inset 9px 9px 0 rgba(255,255,255,.8)}
-.machine-window::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 28%,rgba(255,255,255,.7) 29% 36%,transparent 37%)}
-.mini-capsule{position:absolute;width:82px;height:61px;border:3px solid;border-radius:50%;transform:rotate(12deg);overflow:hidden;transition:transform .3s}
-.mini-capsule::after{content:"";position:absolute;left:-4px;right:-4px;top:28px;height:32px;border-top:3px solid;background:currentColor}
-.c1{left:15px;bottom:5px;color:var(--blue)}.c2{right:5px;bottom:15px;color:var(--yellow);transform:rotate(-18deg)}.c3{left:70px;bottom:48px;color:var(--green)}.c4{left:10px;bottom:80px;color:#ee90a8;transform:rotate(-20deg)}.c5{right:4px;bottom:88px;color:var(--red)}
-.is-spinning .mini-capsule{animation:jiggle .25s 3}
-@keyframes jiggle{50%{translate:0 -10px}}
-.machine-panel{position:relative;height:150px}
-.knob{position:absolute;left:42px;top:25px;width:72px;height:72px;border:4px solid;border-radius:50%;background:var(--cream)}
-.knob i{position:absolute;width:82px;height:20px;left:-9px;top:22px;border:4px solid;border-radius:5px;background:var(--yellow);transform:rotate(-10deg)}
-.knob b{position:absolute;top:74px;left:16px;font-size:8px;letter-spacing:1px}
-.knob:hover i{background:#ffe35c}
-.is-spinning .knob i{animation:turn .7s ease-in-out}
-@keyframes turn{to{transform:rotate(350deg)}}
-.coin-slot{position:absolute;width:14px;height:38px;border:3px solid;border-radius:7px;left:138px;top:34px;background:#333}
-.machine-door{position:absolute;right:32px;top:26px;width:78px;height:92px;border:4px solid;border-radius:8px;background:var(--md);padding:15px 10px}
-.machine-door i{display:block;height:49px;border:3px solid;border-radius:5px 5px 50% 50%;background:#541414;position:relative;overflow:visible}
-.drop{position:absolute;left:4px;top:6px;width:44px;height:34px;border:3px solid;border-radius:50%;overflow:hidden;background:#fff;animation:fall .5s cubic-bezier(.4,1.6,.6,1) both}
-.drop::after{content:"";position:absolute;left:-3px;right:-3px;top:15px;bottom:-3px;border-top:3px solid;background:var(--dc)}
-@keyframes fall{from{transform:translateY(-50px);opacity:0}}
-.hero-capsule{position:absolute;z-index:3;width:112px;height:88px;border:3px solid;border-radius:50%;overflow:hidden;background:#fff;filter:drop-shadow(6px 8px 0 rgba(0,0,0,.18))}
-.hero-capsule i{position:absolute;left:-3px;right:-3px;top:40px;bottom:-3px;border-top:3px solid;background:currentColor}
-.capsule-a{color:var(--blue);left:0;top:78px;transform:rotate(-20deg)}.capsule-b{color:var(--yellow);right:5px;bottom:58px;transform:rotate(15deg)}.capsule-c{color:var(--green);left:20px;bottom:45px;width:78px;height:61px;transform:rotate(22deg)}
-.turn-note{position:absolute;right:1px;top:143px;font-weight:900;color:var(--red);transform:rotate(8deg);border-bottom:3px solid;z-index:3}
-.ticker{border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);background:var(--blue);color:#fff;height:42px;display:flex;align-items:center;overflow:hidden}
-.ticker div{white-space:nowrap;font-size:13px;font-weight:900;letter-spacing:1px;animation:ticker 20s linear infinite}
-@keyframes ticker{to{transform:translateX(-50%)}}
-/* category tab */
-.tab-hero{padding:46px 0 0}
-.tab-hero p.k{color:var(--blue);font-size:11px;font-weight:900;letter-spacing:2px}
-.tab-hero h1{font:400 clamp(48px,6vw,74px)/1 "Black Han Sans";letter-spacing:-3px;margin:8px 0 6px}
-.tab-hero h1 em{font-style:normal;color:var(--red);-webkit-text-stroke:2px var(--ink);text-shadow:4px 4px 0 var(--yellow)}
-.tab-hero .sub{font-size:16px;font-weight:700;color:#444}
-.filter-row{display:flex;gap:8px;flex-wrap:wrap;padding:26px 0 0}
-.filter-row button{min-height:46px;padding:0 17px;border:2px solid;font-size:14px;font-weight:800;background:#fff}
-.filter-row button small{margin-left:8px;color:#777;font-size:11px}
-.filter-row button[aria-pressed=true]{background:var(--red);color:#fff;box-shadow:3px 3px 0 var(--ink)}
-.filter-row button[aria-pressed=true] small{color:#fff}
-.cat-grid{display:grid;grid-template-columns:minmax(0,470px) 1fr;gap:40px;align-items:center;padding:30px 0 50px}
-.board-card{border:3px solid var(--ink);background:var(--paper);box-shadow:9px 9px 0 var(--ink)}
-.board-top{height:40px;padding:0 0 0 14px;border-bottom:3px solid;display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:900;letter-spacing:1.2px}
-.board-top button{height:100%;padding:0 14px;color:#fff;background:var(--blue);border-left:3px solid var(--ink);font-size:12px;font-weight:900}
-.board-card img{display:block;width:100%;height:auto}
-.board-info{padding:16px 18px;border-top:3px solid;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.board-info h2{font:400 30px/1 "Black Han Sans";letter-spacing:-1px}
-.board-info p{color:#555;font-size:13px;margin-top:4px}
-.board-info strong{font-size:13px;font-weight:900}
-.cat-machine .machine-wrap{height:600px}
-/* recommend */
-.rec-box{margin:40px 0 60px;min-height:440px;position:relative;padding:55px 60px;background:var(--yellow);border:3px solid;box-shadow:9px 9px 0 var(--red);overflow:hidden}
-.rec-box::after{content:"";position:absolute;inset:0;background:radial-gradient(#d7ae12 1.5px,transparent 1.5px);background-size:14px 14px;opacity:.4;pointer-events:none}
-.rec-in{position:relative;z-index:2;max-width:640px}
-.rec-in>p{color:var(--red);font-size:11px;font-weight:900;letter-spacing:2px}
-.rec-in h2{margin:10px 0 22px;font:400 clamp(30px,4vw,40px)/1.15 "Black Han Sans";letter-spacing:-2px}
-.rec-in h2 em{color:var(--red);font-style:normal}
-.opts{display:grid;gap:10px}
-.opts button{text-align:left;min-height:56px;border:2px solid var(--ink);background:var(--paper);padding:10px 18px;font-size:16px;font-weight:800;box-shadow:4px 4px 0 var(--ink);transition:.15s}
-.opts button:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink);background:#fff}
-.back{margin-top:14px;font-weight:800;font-size:14px;border-bottom:2px solid}
-.rec-sticker{position:absolute;z-index:3;right:40px;top:35px;width:92px;height:92px;padding-top:22px;text-align:center;color:#fff;background:var(--red);border:3px solid;border-radius:50%;transform:rotate(12deg);font:900 15px/1.1 "Noto Sans KR"}
-.rec-sticker b{display:block;font-size:9px;letter-spacing:1px}
-.pick{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center;background:var(--paper);border:3px solid;padding:16px;box-shadow:6px 6px 0 var(--ink);margin-bottom:22px}
-.pick img{width:100%;aspect-ratio:1;object-fit:cover;border:2px solid;display:block;background:#fff}
-.pick small{color:var(--blue);font-size:10px;font-weight:900;letter-spacing:1px}
-.pick b{display:block;font:400 30px/1.05 "Black Han Sans";margin:4px 0}
-.pick span{color:var(--red);font-weight:800}
-.pick p{font-size:13px;color:#555;margin-top:8px}
-.rec-acts{display:flex;gap:14px;flex-wrap:wrap}
-
-.stage-page{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:34px 16px 40px}
-.top-logo{font-size:clamp(70px,9vw,110px);margin:0 0 4px}
-.top-logo .lg{--o:5px;--sh:7px}
-.stage-page .machine-wrap{width:600px;max-width:100%}
-.rec-open{margin-top:6px;font-size:18px}
-.xbtn{position:absolute;z-index:4;top:14px;right:14px;width:42px;height:42px;border:2px solid var(--ink);background:var(--paper);font-size:18px;font-weight:900}
-#rdlg .rec-box{margin:0;width:min(720px,100%);max-height:94vh;overflow:auto;min-height:0;padding:50px 40px 40px}
-@media (max-width:600px){.stage-page .machine-wrap{height:480px;transform:scale(.84);margin:-30px -35px}#rdlg .rec-box{padding:46px 22px 26px}}
-/* result modal */
-.dlg{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(21,21,21,.6)}
-.dlg[hidden]{display:none}
-.res{width:min(480px,100%);max-height:94vh;overflow:auto;background:var(--paper);border:3px solid var(--ink);box-shadow:9px 9px 0 var(--red);position:relative}
-.res-top{height:40px;padding:0 0 0 14px;border-bottom:3px solid;display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:900;letter-spacing:1.2px;position:sticky;top:0;background:var(--paper);z-index:2}
-.res-top b{height:100%;display:grid;place-items:center;padding:0 14px;color:#fff;background:var(--red);border-left:3px solid var(--ink)}
-.res-top b.R{background:var(--blue)}.res-top b.S{background:var(--yellow);color:var(--ink)}
-.stage{height:300px;display:grid;place-items:center;background-color:#f6efdf;background-image:radial-gradient(#c7bfae 1px,transparent 1px);background-size:12px 12px;border-bottom:3px solid;position:relative}
-.big-cap{width:200px;height:156px;border:4px solid var(--ink);border-radius:50%;overflow:hidden;background:#fff;position:relative;filter:drop-shadow(9px 10px 0 rgba(0,0,0,.2));animation:bob 1.2s ease-in-out infinite}
-.big-cap i{position:absolute;left:-4px;right:-4px;top:72px;bottom:-4px;border-top:4px solid;background:var(--dc)}
-.big-cap b{position:absolute;left:0;right:0;top:22px;justify-content:center;font-size:40px;z-index:2}
-@keyframes bob{50%{transform:translateY(-8px) rotate(-5deg)}}
-.big-cap.open{animation:pop2 .4s forwards}
-@keyframes pop2{to{transform:scale(1.4);opacity:0}}
-.tap{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-weight:900;color:var(--red)}
-.stage img{width:100%;height:100%;object-fit:contain;display:block;animation:pop .45s both;background:#fff}
-@keyframes pop{from{transform:scale(.6);opacity:0}}
-.res-info{padding:20px 22px 22px}
-.res-info>p.en{color:var(--blue);font-size:10px;font-weight:900;letter-spacing:1px}
-.res-info h3{font-size:28px;font-weight:900;letter-spacing:-1.5px;margin:2px 0}
-.res-info .v{color:var(--red);font-weight:800}
-.res-info .d{margin:10px 0 14px;font-size:14px;color:#444;line-height:1.6}
-.label{margin:0;padding:12px 14px;background:var(--cream);border:1px solid #cec6b6;font-size:13px}
-.label div{display:grid;grid-template-columns:4.5em 1fr;gap:8px;padding:3px 0}
-.label dt{color:var(--red);font-weight:900}.label dd{margin:0}
-.res-acts{display:flex;gap:12px;margin-top:18px}
-.res-acts button{flex:1;min-height:50px;border:2px solid var(--ink);font-weight:900;font-size:15px;box-shadow:4px 4px 0 var(--ink);background:#fff}
-.res-acts .again{background:var(--red);color:#fff}
-.new{position:absolute;z-index:3;right:16px;top:54px;width:64px;height:64px;display:grid;place-items:center;background:var(--yellow);border:3px solid;border-radius:50%;font-weight:900;font-size:13px;transform:rotate(10deg)}
-.view[hidden]{display:none}
-@media (max-width:900px){
- nav{display:none;position:absolute;top:84px;left:0;right:0;flex-direction:column;background:var(--paper);border-bottom:3px solid}
- nav.nav-open{display:flex}
- nav button{height:62px;border:0;border-top:1px solid #ccc}
- .menu-button{display:block}
- .hero-grid{min-height:auto;grid-template-columns:1fr}
- .hero-copy{padding-bottom:10px}
- .machine-wrap{height:570px}
- .cat-grid{grid-template-columns:1fr}
- .rec-box{padding:45px 28px}
- .rec-sticker{display:none}
-}
-@media (max-width:600px){
- .section,.hero-grid{width:min(100% - 28px,1180px)}
- .header-inner{height:68px;padding:0 15px}.brand{width:155px}.brand-sos{font-size:34px}.brand small{top:42px;left:51px}.today-label{display:none}nav{top:68px}
- .hero-copy{padding-top:45px}.hero-label{width:280px}.eyebrow{margin-top:26px}.hero h1{font-size:56px;letter-spacing:-3px}.hero-description{font-size:17px}
- .machine-wrap,.cat-machine .machine-wrap{height:480px;transform:scale(.84);margin:-30px -35px}.capsule-a{left:15px}.turn-note{right:15px}
- .pick{grid-template-columns:1fr}
- .filter-row{flex-wrap:nowrap;overflow-x:auto}.filter-row button{white-space:nowrap}
-}
+.lg small{font-size:.32em;transform:rotate(-6deg) translate(-.1em,.1em);margin-left:.1em;--o:3px;--sh:3px;text-shadow:inherit}
+.mc .tag{display:none}
 </style>
 </head>
 <body>
-<main class="stage-page paper">
- <h1 class="top-logo"><span class="lg red" aria-label="SOS 가챠"><b>S</b><b>O</b><b>S</b><b>!</b><small>GACHA</small></span></h1>
- <div class="machine-wrap" id="mw"></div>
- <button class="primary-button rec-open" type="button" id="recOpen">추천 받기 <svg aria-hidden="true" fill="none" height="16" viewBox="0 0 20 16" width="20"><path d="M1 8h16M12 2l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg></button>
+<main class="shop" id="shop">
+ <h1 class="top-logo"><span class="lg" aria-label="SOS 가챠"><b>S</b><b>O</b><b>S</b><b>!</b><small>GACHA</small></span></h1>
+ <div class="wrap"><div class="row" id="row" aria-label="가챠 기계 목록"></div></div>
 </main>
-
-<div class="dlg" id="rdlg" hidden role="dialog" aria-modal="true" aria-label="가챠 추천">
- <div class="rec-box"><button class="xbtn" id="rcl" type="button" aria-label="닫기">✕</button><div class="rec-in" id="recBody"></div></div>
-</div>
 
 <div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="resT">
  <div class="res">
-  <div class="res-top"><span id="resNo">SOS GACHA</span><b id="resRk">CAPSULE</b></div>
   <span class="new" id="newTag" hidden>NEW!</span>
-  <div class="stage" id="stage"></div>
-  <div class="res-info" id="resInfo"><p class="en">CAPSULE GET!</p><h3 id="resT">캡슐이 나왔어요!</h3></div>
+  <span class="kana" id="resKana">カプセル ゲット！</span>
+  <h3 id="resT" style="font-size:26px;margin-top:6px">캡슐이 나왔어요!</h3>
+  <button class="big" id="big" type="button" aria-label="캡슐 열기"></button>
+  <p class="tap" id="tap">캡슐을 눌러서 열어 보세요</p>
+  <div class="card" id="card" hidden></div>
  </div>
+</div>
+<div class="dlg bdlg" id="bdlg" hidden role="dialog" aria-modal="true" aria-labelledby="bt">
+ <div class="res"><span class="kana">台紙</span><h3 id="bt" style="font-size:24px;margin-top:6px"></h3>
+  <img id="bimg" src="" alt="">
+  <div class="acts"><button id="bnx" type="button">다른 대지 보기</button><button id="bcl" type="button">닫기</button><button class="again" id="bgo" type="button">이 머신 돌리기</button></div></div>
+</div>
+<div class="dlg rdlg" id="rdlg" hidden role="dialog" aria-modal="true" aria-label="가챠 추천 키오스크">
+ <div class="res"><button class="xbtn" id="rcl" type="button" aria-label="닫기">✕</button><span class="kana">おすすめ キオスク</span><div id="recBody"></div></div>
 </div>
 
 <script>
 {
 const MACH={
- rand:{n:'랜덤 SOS 머신',t:'전 종류 랜덤',s:'전 종류 중에 아무거나! 시크릿이 나올지도',c:'#e9342f',d:'#c62524'},
- talk:{n:'말 머신',t:'스위트 필터캔디',en:'SWEET FILTER CANDY',s:'말투를 조금 더, 다정하게',c:'#e9342f',d:'#c62524',b:['talk']},
- sense:{n:'감각 머신',t:'포우필터',en:'PAW FILTER',s:'듣기 싫은 말도, 조금 더 부드럽게',c:'#075fc9',d:'#054a9c',b:['sense']},
- escape:{n:'위기탈출 머신',t:'PooBird+',en:'PERSONAL GUARD BIRD',s:'마주치기 싫은 사람이 오면 삐익!',c:'#f4d329',d:'#d1b014',b:['escape','escape2']},
- buddy:{n:'내 편 머신',t:'바보야 파티',en:'BABOYA PARTY',s:'감정을 같이 욕해 주는 대화 인형',c:'#47a86b',d:'#35844f',b:['buddy']}};
+ rand:{n:'랜덤 SOS 머신',t:'4개 시리즈 아무거나',s:'전 종류 중에 아무거나! 시크릿이 나올지도',c:'#E1251B'},
+ talk:{n:'말 머신',t:'스위트 필터캔디',s:'말투를 조금 더, 다정하게',c:'#E1251B',b:['talk']},
+ sense:{n:'감각 머신',t:'포우필터',s:'듣기 싫은 말도, 조금 더 부드럽게',c:'#2F6FED',b:['sense']},
+ escape:{n:'위기탈출 머신',t:'PooBird+',s:'마주치기 싫은 사람이 오면 삐익!',c:'#F2B705',b:['escape','escape2']},
+ buddy:{n:'내 편 머신',t:'바보야 파티',s:'감정을 같이 욕해 주는 대화 인형',c:'#24A866',b:['buddy']}};
 const CANDY=['말투를 부드럽고 다정하게 바꿔 줌','말하기 전에 스위트 필터 사용','너무 다정해져서 아무도 못 알아볼 수 있음'];
 const PAW=['주변 대화를 분석해 듣기 싫은 말을 부드럽게','귀에 쏙 끼우고 모드 선택','칭찬까지 너무 부드러워질 수 있음'];
 const BIRD=['등록한 상대가 다가오면 진동 · 소리로 알림','어깨나 가방에 앉히기','가끔 괜히 깃털을 부풀림'];
@@ -258,51 +203,63 @@ const I=[
 ['heal','buddy','바보야 파티','힐링바보','S','“지금은 그냥 푹 쉬자…♡”',BABO],
 ].map(([id,m,n,v,r,d,L])=>({id,m,n,v,r,d,L}));
 const P=id=>`img/${id}.webp`;
-const RN={N:'NORMAL',R:'RARE',S:'SECRET'},W={N:70,R:25,S:6};
+const RN={N:'노멀',R:'레어',S:'시크릿'},W={N:70,R:25,S:6};
 const $=s=>document.querySelector(s);
+let busy=false,got={},tray=[],cur=null;const turns={};
+try{const s=JSON.parse(localStorage.getItem('sos-gacha-v1')||'{}');got=s.got||{};tray=s.tray||[]}catch(e){}
+const save=()=>{try{localStorage.setItem('sos-gacha-v1',JSON.stringify({got,tray:tray.slice(-30)}))}catch(e){}};
 const pool=m=>m==='rand'?I:I.filter(i=>i.m===m);
 function pick(p){let t=p.reduce((a,i)=>a+W[i.r],0),x=Math.random()*t;for(const i of p){x-=W[i.r];if(x<=0)return i}return p[p.length-1]}
-let got={};try{got=JSON.parse(localStorage.getItem('sos-gacha-got')||'{}')}catch(e){}
-const save=()=>{try{localStorage.setItem('sos-gacha-got',JSON.stringify(got))}catch(e){}};
-let busy=false,cur=null,cat='talk',bn=0;
-const arrow='<svg aria-hidden="true" fill="none" height="16" viewBox="0 0 20 16" width="20"><path d="M1 8h16M12 2l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>';
-function machine(k){const M=MACH[k],r=k==='rand';
- return `<div class="machine-rays"></div><div class="machine"><div class="machine-sign"><span class="lg red" style="font-size:46px;--o:3px;--sh:3px" aria-hidden="true"><b>S</b><b>O</b><b>S</b></span>${r?'<span>GACHA</span>':`<small>${M.n}</small>`}</div><div class="machine-window"><span class="mini-capsule c1"></span><span class="mini-capsule c2"></span><span class="mini-capsule c3"></span><span class="mini-capsule c4"></span><span class="mini-capsule c5"></span></div><div class="machine-panel"><button class="knob" type="button" data-spin="${k}" aria-label="${M.n} 손잡이 돌리기"><i></i><b>TURN</b></button><span class="coin-slot"></span><div class="machine-door"><i id="door-${k}"></i></div></div></div><span class="hero-capsule capsule-a"><i></i></span><span class="hero-capsule capsule-b"><i></i></span><span class="hero-capsule capsule-c"><i></i></span>`}
-function setMach(el,k){el.innerHTML=machine(k);el.style.setProperty('--mc',MACH[k].c);el.style.setProperty('--md',MACH[k].d);el.dataset.k=k;}
-function spin(k){if(busy)return;busy=true;const wrap=$('#mw');if(wrap.dataset.k!==k)setMach(wrap,k);const i={...pick(pool(k)),from:k};
- wrap.classList.remove('is-spinning');void wrap.offsetWidth;wrap.classList.add('is-spinning');
- setTimeout(()=>{const d=$('#door-'+k);if(d)d.innerHTML=`<span class="drop" style="--dc:${MACH[i.m].c}"></span>`},700);
- setTimeout(()=>openDlg(i),1400);}
-function openDlg(i){cur=i;$('#resNo').textContent=`SOS GACHA · ${MACH[i.from].n}`;$('#resRk').textContent='CAPSULE';$('#resRk').className='';$('#newTag').hidden=true;
- $('#stage').innerHTML=`<button class="big-cap" id="bigCap" type="button" aria-label="캡슐 열기" style="--dc:${MACH[i.m].c}"><b class="lg red" style="--o:3px;--sh:3px">SOS</b><i></i></button><p class="tap">캡슐을 눌러서 열어 보세요!</p>`;
- $('#resInfo').innerHTML=`<p class="en">CAPSULE GET!</p><h3 id="resT">캡슐이 나왔어요!</h3>`;
- $('#dlg').hidden=false;$('#bigCap').focus();$('#bigCap').onclick=openCap;}
-function openCap(){const b=$('#bigCap');if(!b||b.classList.contains('open'))return;b.classList.add('open');const i=cur,isNew=!got[i.id];got[i.id]=(got[i.id]||0)+1;save();
- setTimeout(()=>{$('#resRk').textContent=RN[i.r];$('#resRk').className=i.r;$('#newTag').hidden=!isNew;
-  $('#stage').innerHTML=`<img src="${P(i.id)}" alt="${i.n} ${i.v} 제품 사진">`;
-  $('#resInfo').innerHTML=`<p class="en">${MACH[i.m].en||''} · ${MACH[i.m].n}</p><h3 id="resT">${i.r==='S'?'시크릿! ':''}${i.n}</h3><p class="v">${i.v}</p><p class="d">${i.d}</p><dl class="label"><div><dt>효능</dt><dd>${i.L[0]}</dd></div><div><dt>사용법</dt><dd>${i.L[1]}</dd></div><div><dt>부작용</dt><dd>${i.L[2]}</dd></div></dl><div class="res-acts"><button type="button" id="cls">닫기</button><button type="button" class="again" id="agn">한 번 더!</button></div>`;
-  $('#cls').onclick=closeDlg;$('#agn').onclick=()=>{const k=cur.from;closeDlg();setTimeout(()=>spin(k),200)};$('#agn').focus();},380);}
-function closeDlg(){$('#dlg').hidden=true;document.querySelectorAll('.machine-door i').forEach(d=>d.innerHTML='');busy=false;if($('#mw').dataset.k!=='rand')setMach($('#mw'),'rand');}
-/* recommend */
+const capsule=c=>`<div class="capsule" style="--c:${c}"></div>`;
+function row(){const ks=Object.keys(MACH);$('#row').innerHTML=ks.map((k,n)=>{const M=MACH[k],r=k==='rand';
+ const win=r?`<div class="win" aria-hidden="true"><div class="grid4"><p><em>랜덤</em> · 전 ${I.length}종</p>${['talk','sense','escape','buddy'].map(m=>`<img src="${P(pool(m)[0].id)}" alt="">`).join('')}</div></div>`
+ :`<button class="win" type="button" data-b="${k}" aria-label="${M.t} 대지 크게 보기"><img src="img/board-${M.b[0]}.webp" alt="${M.t} 대지"></button>`;
+ return `<div class="mc${r?' rand':''}" id="m-${k}"><div class="tag"><b>${r?'R00':'A0'+n}</b><span>${M.n}</span></div><div class="body"><img src="machine.webp" alt="" width="560" height="1224">${win}<button class="dial" type="button" data-k="${k}" aria-label="${M.n} 다이얼 돌리기"><span class="hint">눌러서 돌리기</span></button><div class="out" id="o-${k}"></div></div></div>`}).join('');}
+function toast(){}
+function count(){}
+function trayR(){return;const c=$('#caps');$('#trayCount').textContent=tray.length?`${tray.length}개 뽑았어요`:'아직 뽑은 캡슐이 없어요';
+ if(!tray.length)return;c.innerHTML=tray.slice().reverse().map(id=>{const i=I.find(x=>x.id===id);return i?`<button class="cp" type="button" data-id="${i.id}"><img src="${P(i.id)}" alt=""><b>${i.n}</b>${i.v.split(' · ')[0]}</button>`:''}).join('');}
+function card(i,isNew){$('#newTag').hidden=!isNew;
+ $('#card').innerHTML=`<span class="rk ${i.r}">${RN[i.r]}</span><div class="art" style="--c:${MACH[i.m].c}"><img src="${P(i.id)}" alt="${i.n} ${i.v} 제품 사진"></div><h3>${i.n}</h3><p class="v">${i.v}</p><p class="m">${MACH[i.m].n} · ${MACH[i.m].s}</p><p class="d">${i.d}</p><dl class="label"><div><dt>효능</dt><dd>${i.L[0]}</dd></div><div><dt>사용법</dt><dd>${i.L[1]}</dd></div><div><dt>부작용</dt><dd>${i.L[2]}</dd></div></dl><div class="acts"><button id="cls" type="button">닫기</button><button class="again" id="agn" type="button">한 번 더!</button></div>`;
+ $('#cls').onclick=closeDlg;$('#agn').onclick=()=>{const k=cur.from;closeDlg();setTimeout(()=>spin(k),250)};}
+function openDlg(i,fresh){cur=i;const b=$('#big');b.classList.remove('open');b.hidden=false;b.innerHTML=capsule(MACH[i.m].c);$('#tap').hidden=false;$('#card').hidden=true;$('#newTag').hidden=true;$('#resT').textContent=fresh?'캡슐이 나왔어요!':'뽑은 캡슐';$('#resKana').textContent='カプセル ゲット！';cur.fresh=fresh;$('#dlg').hidden=false;b.focus();}
+function openCap(){if(!cur||$('#big').classList.contains('open'))return;$('#big').classList.add('open');$('#tap').hidden=true;let isNew=false;
+ if(cur.fresh){isNew=!got[cur.id];got[cur.id]=(got[cur.id]||0)+1;tray.push(cur.id);save();}
+ setTimeout(()=>{$('#big').hidden=true;$('#resT').textContent=cur.r==='S'?'시크릿 등장!!':'이게 나왔어요!';$('#resKana').textContent=cur.r==='S'?'シークレット！':'あたり！';card(cur,isNew);$('#card').hidden=false;$('#agn').focus();count();trayR();},420);}
+function closeDlg(){$('#dlg').hidden=true;document.querySelectorAll('.out').forEach(d=>d.innerHTML='');busy=false;}
+function spin(k){if(busy)return;closeRec();busy=true;const i={...pick(pool(k)),from:k};
+ const m=$('#m-'+k);m.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+ turns[k]=(turns[k]||0)+1;m.querySelector('.dial').style.transform=`rotate(${turns[k]*360}deg)`;
+ m.classList.remove('shake');void m.offsetWidth;m.classList.add('shake');
+ setTimeout(()=>{$('#o-'+k).innerHTML=capsule(MACH[i.m].c)},900);
+ setTimeout(()=>openDlg(i,true),1700);}
+let bk=null,bn=0;
+function openBoard(k){bk=k;bn=0;showBoard();$('#bdlg').hidden=false;$('#bcl').focus();}
+function showBoard(){const L=MACH[bk].b;$('#bimg').src=`img/board-${L[bn]}.webp`;$('#bimg').alt=`${MACH[bk].t} 대지`;$('#bt').textContent=`${MACH[bk].n} · ${MACH[bk].t}`;$('#bnx').hidden=L.length<2;$('#bnx').textContent=`다른 대지 보기 (${bn+1}/${L.length})`;}
+$('#bnx').onclick=()=>{bn=(bn+1)%MACH[bk].b.length;showBoard()};
+$('#bcl').onclick=()=>{$('#bdlg').hidden=true};$('#bgo').onclick=()=>{$('#bdlg').hidden=true;spin(bk)};
+$('#bdlg').addEventListener('click',e=>{if(e.target.id==='bdlg')$('#bdlg').hidden=true});
 const Q1=[['말이 험하게 나올 것 같았어요','talk'],['듣기 싫은 말을 들었어요','sense'],['마주치기 싫은 사람이 있었어요','escape'],['속상한데 들어 줄 사람이 없어요','buddy'],['잘 모르겠어요, 아무거나!','rand']];
 const Q2=[['화가 나요','a'],['지쳤어요','t'],['불안해요','w'],['그냥 그래요','s']];
 const REC={talk:{a:'cd-mask',t:'cd-candy',w:'cd-candy',s:'cd-lip'},sense:{a:'paw-l',t:'paw-p',w:'paw-l',s:'paw-b'},escape:{a:'bird-g',t:'bird-c',w:'bird-s',s:'bird-c'},buddy:{a:'gal',t:'heal',w:'mama',s:'cool'}};
 let ans=[];
-function recStart(){ans=[];recStep()}
 function recStep(){const s=ans.length,box=$('#recBody');
- if(s<2){const Q=s?Q2:Q1;box.innerHTML=`<p>QUESTION 0${s+1} / 02</p><h2>${s?'지금 <em>기분</em>은 어때요?':'오늘 가장 <em>곤란했던</em> 순간은?'}</h2><div class="opts">${Q.map(([t,v])=>`<button type="button" data-v="${v}">${t}</button>`).join('')}</div>${s?'<button class="back" type="button" id="rback">← 이전 질문</button>':''}`;
+ if(s<2){const Q=s?Q2:Q1;box.innerHTML=`<p class="qn">질문 ${s+1} / 2</p><h3>${s?'지금 기분은 어때요?':'오늘 가장 곤란했던 순간은?'}</h3><div class="opts">${Q.map(([t,v])=>`<button type="button" data-v="${v}">${t}</button>`).join('')}</div>${s?'<button class="back" id="rback" type="button">← 이전</button>':''}`;
   box.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{ans.push(b.dataset.v);recStep()});if(s)$('#rback').onclick=()=>{ans.pop();recStep()};return;}
  const k=ans[0],id=k==='rand'?I[Math.floor(Math.random()*I.length)].id:REC[k][ans[1]],it=I.find(x=>x.id===id);
- box.innerHTML=`<p>YOUR SOS PICK</p><h2>오늘은 <em>${MACH[k].n}</em>!</h2><div class="pick"><img src="${P(it.id)}" alt="${it.n} ${it.v}"><div><small>이게 나오면 딱이에요</small><b>${it.n}</b><span>${it.v}</span><p>${it.d}</p></div></div><div class="rec-acts"><button class="primary-button" type="button" id="rgo">이 가챠 돌리기 ${arrow}</button><button class="dark-button" type="button" id="rre">다시 고르기</button></div>`;
- $('#rre').onclick=recStart;$('#rgo').onclick=()=>{$('#rdlg').hidden=true;setMach($('#mw'),k);setTimeout(()=>spin(k),450)};}
-/* wire */
-setMach($('#mw'),'rand');
-document.addEventListener('click',e=>{const s=e.target.closest('[data-spin]');if(s)spin(s.dataset.spin)});
-$('#recOpen').onclick=()=>{recStart();$('#rdlg').hidden=false;$('#rdlg .opts button').focus()};
-$('#rcl').onclick=()=>{$('#rdlg').hidden=true};
-$('#rdlg').addEventListener('click',e=>{if(e.target.id==='rdlg')$('#rdlg').hidden=true});
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;$('#rdlg').hidden=true;if(!$('#dlg').hidden&&!$('#bigCap'))closeDlg()});
-$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg'&&!$('#bigCap'))closeDlg()});
+ box.innerHTML=`<p class="qn">추천 결과</p><h3>오늘은 <em>${MACH[k].n}</em>!</h3><p class="why">${k==='rand'?'뭐가 나올지 모르는 게 오늘의 처방이에요.':MACH[k].t+' · '+MACH[k].s}</p><div class="pick" style="--c:${MACH[it.m].c}"><img src="${P(it.id)}" alt=""><small>이게 나오면 딱이에요</small><b>${it.n}</b><span>${it.v}</span></div><div class="acts"><button id="rre" type="button">다시 고르기</button><button class="again" id="rgo" type="button">이 머신 돌리기</button></div>`;
+ document.querySelectorAll('.mc').forEach(e=>e.classList.toggle('hl',e.id==='m-'+k));
+ $('#rre').onclick=()=>{ans=[];recStep()};$('#rgo').onclick=()=>spin(k);}
+function openRec(){ans=[];recStep();$('#rdlg').hidden=false;$('#rdlg .opts button').focus();}
+function closeRec(){$('#rdlg').hidden=true}
+
+$('#rcl').onclick=closeRec;$('#rdlg').addEventListener('click',e=>{if(e.target.id==='rdlg')closeRec()});
+row();count();trayR();
+$('#row').addEventListener('click',e=>{const v=e.target.closest('.win[data-b]');if(v){openBoard(v.dataset.b);return}const b=e.target.closest('.dial');if(b)spin(b.dataset.k)});
+false&&document.addEventListener('click',e=>{const b=e.target.closest('.cp');if(!b||busy)return;const i=I.find(x=>x.id===b.dataset.id);if(i){busy=true;openDlg({...i,from:i.m},false)}});
+$('#big').onclick=openCap;
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#dlg').hidden&&!$('#card').hidden)closeDlg();$('#bdlg').hidden=true;closeRec();});
+$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg'&&!$('#card').hidden)closeDlg()});
 }
 </script>
 </body>
