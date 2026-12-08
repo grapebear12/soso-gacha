@@ -13,8 +13,8 @@
    PICTURE: 진짜로 돌아가는 SOSO. 가챠 머신과 알약 캡슐
    COLOUR and TYPE: 핫핑크 + 우유빛 핑크 바탕 + 라벤더·옐로 포인트 / Jua, Gaegu 손글씨, Mochiy Pop One 가나
    LAYOUT: 첫 화면은 머신이 주인공, 아래로 라인업 · 쓰는 법 · 주의 */
-:root{color-scheme:light dark;--bg:light-dark(#FFEAF3,#2A0F22);--card:light-dark(#FFFFFF,#3A1630);--ink:light-dark(#5A1640,#FFE6F1);--soft:light-dark(#9A4C78,#E7A9C9);--hot:#FF4F9A;--pink:light-dark(#FF9CC8,#C2477F);--lav:#C9A8FF;--yel:#FFE45C;--line:light-dark(#FFC2DC,#6B2A55)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--bg:#FFEAF3;--card:#FFFFFF;--ink:#5A1640;--soft:#9A4C78;--hot:#FF4F9A;--pink:#FF9CC8;--lav:#C9A8FF;--yel:#FFE45C;--line:#FFD3E6}
+.ttl>p{background:color-mix(in srgb,var(--bg) 85%,transparent);border-radius:12px;padding:4px 8px;margin-left:-8px}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Gowun Dodum',system-ui,sans-serif;overflow-x:clip;
  background-image:linear-gradient(45deg,var(--line) 25%,transparent 25% 75%,var(--line) 75%),linear-gradient(45deg,var(--line) 25%,transparent 25% 75%,var(--line) 75%);background-size:56px 56px;background-position:0 0,28px 28px}
