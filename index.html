@@ -20,7 +20,7 @@ h1,h2,h3{font-family:'Black Han Sans',sans-serif;font-weight:400;line-height:1.0
 button{font:inherit;cursor:pointer;color:inherit}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .kana{font-family:'Mochiy Pop One',sans-serif;font-size:13px;letter-spacing:.06em;color:var(--red)}
-.wrap{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px)}
+.wrap{max-width:1440px;margin:0 auto;padding:0 max(4vw,16px)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* header */
 .top{position:sticky;top:0;z-index:20;background:var(--red);color:#fff}
@@ -47,7 +47,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .plate b{font:800 22px Inter;color:var(--y);display:block}
 .row{display:flex;gap:clamp(8px,1.4vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 0;justify-content:safe center}
 .floor{height:56px;background:linear-gradient(180deg,#DCD7D0,#EAE6E0);margin-top:-30px;position:relative;z-index:0}
-.mc{flex:0 0 clamp(210px,18.6vw,250px);scroll-snap-align:center;position:relative;z-index:1;text-align:center}
+.mc{flex:0 0 max(180px,calc((100% - 4*clamp(8px,1.4vw,20px))/5));scroll-snap-align:center;position:relative;z-index:1;text-align:center}
 .tag{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:4px 12px 3px;margin-bottom:10px;font-size:14px;box-shadow:2px 2px 0 var(--ink)}
 .tag b{font:900 12px Inter;color:var(--red)}
 .tag span{font:16px 'Black Han Sans'}
