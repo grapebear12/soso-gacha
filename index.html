@@ -155,8 +155,9 @@ body{background:#fff}
 .vdlg .res{width:min(760px,100%);text-align:left;border-top-color:var(--ink)}
 .vdlg h3{font-size:28px;margin:4px 0}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:12px 0}
-.vit{border:2px solid var(--line);border-radius:14px;padding:6px;text-align:center;background:#fff;position:relative}
+.vit{border:2px solid var(--line);border-radius:14px;padding:6px;text-align:center;background:#fff;position:relative;font:inherit;color:inherit;display:block;width:100%}
 .vit img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px;background:#fff}
+.vit.sel{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset}.vit.sel::before{content:"✓";position:absolute;top:6px;left:6px;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font:800 13px/22px Inter;z-index:1}.vit:not(.no){cursor:pointer}.vhint{margin:6px 0 0;font-size:13px;color:var(--soft)}
 .vit.no img{filter:grayscale(1) brightness(1.7) contrast(.35);opacity:.45}
 .vit p{margin:4px 0 0;font-size:12px;line-height:1.3}
 .vit .cnt{position:absolute;top:6px;right:6px;background:var(--red);color:#fff;font:800 11px Inter;border-radius:999px;padding:2px 7px}
@@ -164,7 +165,7 @@ body{background:#fff}
 </style>
 </head>
 <body>
-<div class="wallet" id="wallet"><span class="brand">SOS GACHA 온라인샵<small>1회 코인 1개 · 400원</small></span><span class="coinbox" id="coinbox" aria-live="polite"><span class="coin" aria-hidden="true"></span><span id="coinN">0</span>개</span><button class="wbtn red" id="chargeBtn" type="button">코인 충전</button><button class="wbtn" id="vaultBtn" type="button">내 캡슐함<b id="vaultN">0</b></button></div>
+<div class="wallet" id="wallet"><span class="brand">SOS GACHA 온라인샵</span><span class="coinbox" id="coinbox" aria-live="polite"><span class="coin" aria-hidden="true"></span><span id="coinN">0</span>개</span><button class="wbtn red" id="chargeBtn" type="button">코인 충전</button><button class="wbtn" id="vaultBtn" type="button">내 캡슐함<b id="vaultN">0</b></button></div>
 <main class="shop" id="shop">
  <h1 class="top-logo"><img src="logo.webp" alt="SOS! GACHA" width="560" height="297"></h1>
  <div class="soso">
@@ -240,7 +241,7 @@ const capsule=c=>`<div class="capsule" style="--c:${c}"></div>`;
 function row(){const ks=Object.keys(MACH);$('#row').innerHTML=ks.map(k=>{const M=MACH[k],r=k==='rand';
  const win=r?`<div class="win" aria-hidden="true"><div class="grid4"><p><em>랜덤</em> · 전 ${I.length}종</p>${['filter','escape','buddy','dance'].map(m=>`<img src="${P(pool(m)[0].id)}" alt="">`).join('')}</div></div>`
  :`<button class="win" type="button" data-b="${k}" aria-label="${M.t} 대지 크게 보기"><img src="${BD(M.b[0])}" alt="${M.t} 대지"></button>`;
- return `<div class="mc${r?' rand':''}" id="m-${k}"><div class="body"><img src="machine3.webp" alt="" width="560" height="1599">${win}<button class="dial" type="button" data-k="${k}" aria-label="${M.n} 다이얼 돌리기"><span class="hint">눌러서 돌리기</span></button><div class="out" id="o-${k}"></div></div><p class="mname">${M.n}<small>${M.t}</small></p><span class="price"><span class="coin" aria-hidden="true"></span>1회 코인 1개 · 400원</span></div>`}).join('');}
+ return `<div class="mc${r?' rand':''}" id="m-${k}"><div class="body"><img src="machine3.webp" alt="" width="560" height="1599">${win}<button class="dial" type="button" data-k="${k}" aria-label="${M.n} 다이얼 돌리기"><span class="hint">눌러서 돌리기</span></button><div class="out" id="o-${k}"></div></div><p class="mname">${M.n}<small>${M.t}</small></p></div>`}).join('');}
 function card(i,isNew){$('#newTag').hidden=!isNew;
  $('#card').innerHTML=`<span class="rk ${i.r}">${RN[i.r]}</span><div class="art" style="--c:${MACH[i.m].c}"><img src="${P(i.id)}" alt="${i.n} ${i.v} 제품 사진"></div><h3>${i.n}</h3><p class="v">${i.v}</p><p class="m">${MACH[i.m].n} · ${MACH[i.m].s}</p><p class="d">${i.d}</p><dl class="label"><div><dt>효능</dt><dd>${i.L[0]}</dd></div><div><dt>사용법</dt><dd>${i.L[1]}</dd></div><div><dt>부작용</dt><dd>${i.L[2]}</dd></div></dl><div class="acts"><button id="cls" type="button">닫기</button><button class="again" id="agn" type="button">한 번 더!</button></div>`;
  $('#cls').onclick=closeDlg;$('#agn').onclick=()=>{const k=cur.from;closeDlg();setTimeout(()=>spin(k),250)};}
@@ -294,10 +295,14 @@ function openCharge(short,gift){const b=$('#cBody');
  $('#cpay').onclick=()=>{const bt=$('#cpay');bt.disabled=true;bt.textContent='결제 중…';setTimeout(()=>{const [n,x]=PACKS[sel];setCoins(coins+n+x);b.innerHTML=`<div class="done"><span class="coin" aria-hidden="true"></span><h3 id="ct">충전 완료!</h3><p class="sub">코인 ${n+x}개가 들어왔어요. 지금 ${coins}개 있어요.</p><button class="paybtn" id="cok" type="button">가챠 돌리러 가기</button><p class="demo">데모 결제라 실제로 돈이 나가지 않았어요.</p></div>`;$('#cok').onclick=closeCharge;$('#cok').focus()},1100)};
  $('#cdlg').hidden=false;b.querySelector('.pack[aria-pressed=true]').focus();}
 function closeCharge(){$('#cdlg').hidden=true}
+let shipSel=new Set();
 function openVault(){const tot=Object.values(got).reduce((a,b)=>a+b,0),kinds=I.filter(i=>got[i.id]).length;
- $('#vBody').innerHTML=`<span class="kana">マイ カプセル</span><h3 id="vt">내 캡슐함</h3><p class="sub" style="margin:0;color:var(--soft)">모은 제품 ${kinds} / ${I.length}종 · 뽑은 캡슐 ${tot}개</p>${['filter','escape','buddy','dance'].map(m=>`<p class="vsec">${MACH[m].t}</p><div class="vgrid">${pool(m).map(i=>`<div class="vit${got[i.id]?'':' no'}"><img src="${P(i.id)}" alt="${i.n} ${i.v}">${got[i.id]?`<span class="cnt">×${got[i.id]}</span>`:''}<p>${got[i.id]?i.v:'???'}</p></div>`).join('')}</div>`).join('')}<div class="acts"><button id="vclose" type="button">닫기</button><button class="again" id="vship" type="button" ${tot?'':'disabled'}>실물 배송 신청</button></div>`;
+ shipSel=new Set(I.filter(i=>got[i.id]).map(i=>i.id));
+ $('#vBody').innerHTML=`<span class="kana">マイ カプセル</span><h3 id="vt">내 캡슐함</h3><p class="sub" style="margin:0;color:var(--soft)">모은 제품 ${kinds} / ${I.length}종 · 뽑은 캡슐 ${tot}개</p>${kinds?'<p class="vhint">배송받을 제품을 눌러서 고르세요. 1개만 골라도 배송돼요.</p>':''}${['filter','escape','buddy','dance'].map(m=>`<p class="vsec">${MACH[m].t}</p><div class="vgrid">${pool(m).map(i=>got[i.id]?`<button type="button" class="vit sel" data-id="${i.id}" aria-pressed="true"><img src="${P(i.id)}" alt="${i.n} ${i.v}"><span class="cnt">×${got[i.id]}</span><p>${i.v}</p></button>`:`<div class="vit no"><img src="${P(i.id)}" alt=""><p>???</p></div>`).join('')}</div>`).join('')}<div class="acts"><button id="vclose" type="button">닫기</button><button class="again" id="vship" type="button"></button></div>`;
+ const upd=()=>{const bt=$('#vship');bt.textContent=shipSel.size?`선택한 ${shipSel.size}개 배송 신청`:'배송할 제품을 골라 주세요';bt.disabled=!shipSel.size;};upd();
+ $('#vBody').querySelectorAll('button.vit').forEach(el=>el.onclick=()=>{const id=el.dataset.id;if(shipSel.has(id)){shipSel.delete(id)}else shipSel.add(id);const on=shipSel.has(id);el.classList.toggle('sel',on);el.setAttribute('aria-pressed',on);upd();});
  $('#vclose').onclick=()=>{$('#vdlg').hidden=true};
- $('#vship').onclick=()=>{$('#vBody').innerHTML=`<div class="done"><span class="coin" aria-hidden="true"></span><h3 id="vt">배송 신청 완료!</h3><p class="sub" style="color:var(--soft)">뽑은 캡슐 ${tot}개를 모아서 보내 드릴게요.</p><button class="paybtn" id="vok" type="button">확인</button><p class="demo">과제용 데모 사이트라 실제 배송은 되지 않아요.</p></div>`;$('#vok').onclick=()=>{$('#vdlg').hidden=true}};
+ $('#vship').onclick=()=>{const L=I.filter(i=>shipSel.has(i.id));$('#vBody').innerHTML=`<div class="done"><span class="coin" aria-hidden="true"></span><h3 id="vt">배송 신청 완료!</h3><p class="sub" style="color:var(--soft)">${L.map(i=>i.n+' '+i.v).join(', ')}<br>총 ${L.length}개 제품을 보내 드릴게요.</p><button class="paybtn" id="vok" type="button">확인</button><p class="demo">과제용 데모 사이트라 실제 배송은 되지 않아요.</p></div>`;$('#vok').onclick=()=>{$('#vdlg').hidden=true}};
  $('#vdlg').hidden=false;$('#vclose').focus();}
 $('#chargeBtn').onclick=()=>openCharge(false);$('#vaultBtn').onclick=openVault;
 $('#ccl').onclick=closeCharge;$('#vcl').onclick=()=>{$('#vdlg').hidden=true};
