@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SOS GACHA</title>
-<meta name="claude:search" content="SOS 비상 가챠는 사회생활의 곤란한 순간을 지켜 주는 호신용 캡슐 토이를 뽑는 웹사이트예요. 가챠샵 직원 소소가 안내하고, 빨간 가챠 기계 다섯 대의 유리창 안에 버퍼 필터 가챠(표정 필터 렌즈·포우필터·스피치필터 캔디), 보디Bird, 내 편 욕해주는 반려 로봇 인형, 무드댄스 소소 대지가 들어 있어요. 다이얼을 누르면 캡슐이 나와 제품 사진이 크게 보이고, 추천 키오스크에서 질문에 답하면 맞는 머신을 추천받을 수 있어요.">
+<meta name="claude:search" content="SOS 비상 가챠는 사회생활의 곤란한 순간을 지켜 주는 호신용 캡슐 토이를 뽑는 웹사이트예요. 가챠샵 직원 소소가 안내하고, 빨간 가챠 기계 다섯 대의 유리창 안에 버퍼 필터 가챠(표정 필터 렌즈·포우필터·스피치필터 캔디), PooBird+, 내 편 욕해주는 반려 로봇 인형, 무드댄스 소소 대지가 들어 있어요. 다이얼을 누르면 캡슐이 나와 제품 사진이 크게 보이고, 추천 키오스크에서 질문에 답하면 맞는 머신을 추천받을 수 있어요.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Mochiy+Pop+One&family=Inter:wght@600;800;900&family=Luckiest+Guy&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
@@ -151,7 +151,7 @@ body{background:#fff}
 const MACH={
  rand:{n:'랜덤 SOS 머신',t:'4개 시리즈 아무거나',s:'전 종류 중에 아무거나! 시크릿이 나올지도',c:'#E1251B'},
  filter:{n:'필터 머신',t:'버퍼 필터 가챠',s:'표정도, 듣는 말도, 하는 말도 조금 더 부드럽게',c:'#B66CE0',b:['filter2']},
- escape:{n:'위기탈출 머신',t:'보디Bird',s:'마주치기 싫은 사람이 오면 삐익!',c:'#F2B705',b:['escape','escape2']},
+ escape:{n:'위기탈출 머신',t:'PooBird+',s:'마주치기 싫은 사람이 오면 삐익!',c:'#F2B705',b:['escape','escape2']},
  buddy:{n:'내 편 머신',t:'내 편 욕해주는 반려 로봇 인형',s:'화나고 억울할 때, 무조건 내 편!',c:'#24A866',b:['fam']},
  dance:{n:'무드 머신',t:'무드댄스 소소',s:'기분이 안 좋을 때, 춤춰 주는 소소 인형',c:'#FF7A1A',b:['dance']}};
 const CANDY=['날카로운 말을 부드러운 표현으로 바꿔 줌','말하기 전에 하나 먹기','너무 다정해져서 아무도 못 알아볼 수 있음'];
@@ -164,9 +164,9 @@ const I=[
 ['f-lens','filter','표정 필터 렌즈','렌즈 스티커','N','안경에 붙이면 찡그린 표정이 웃는 얼굴로 보여요.',LENS],
 ['f-paw','filter','포우필터','발바닥 이어폰','N','날 선 말을 고양이·강아지·새 소리로 바꿔 줘요.',PAW],
 ['f-candy','filter','스피치필터 캔디','필터 캔디','R','하나 먹으면 날카로운 말이 부드럽게 나와요.',CANDY],
-['b-white','escape','보디Bird','화이트 · 다정한 서포트','N','곁에서 지켜 주는 작은 보디가드 새예요.',BIRD],
-['b-sky','escape','보디Bird','스카이 · 기분 리프레시','N','불안할 때 살며시 곁을 지켜 줘요.',BIRD],
-['b-gray','escape','보디Bird','그레이 · 단단한 가드','R','싫은 상대나 원치 않는 접촉에서 지켜 줘요.',BIRD],
+['b-white','escape','PooBird+','화이트 · 다정한 서포트','N','곁에서 지켜 주는 작은 상대 로봇이에요.',BIRD],
+['b-sky','escape','PooBird+','스카이 · 기분 리프레시','N','불안할 때 살며시 곁을 지켜 줘요.',BIRD],
+['b-gray','escape','PooBird+','그레이 · 단단한 가드','R','싫은 상대나 원치 않는 접촉에서 지켜 줘요.',BIRD],
 ['fam-mom','buddy','내 편 욕해주는 반려 로봇 인형','엄마','N','“어떤 놈이 우리 애한테 그랬어?”',FAM],
 ['fam-dad','buddy','내 편 욕해주는 반려 로봇 인형','아빠','N','“뭐 그런 인간이 다 있어?”',FAM],
 ['fam-bro','buddy','내 편 욕해주는 반려 로봇 인형','오빠·형','N','“걔 뭐 되냐? 어이없네.”',FAM],
